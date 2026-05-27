@@ -1,0 +1,517 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- This URDF was automatically created by SolidWorks to URDF Exporter! Originally created by Stephen Brawner (brawner@gmail.com) 
+     Commit Version: 1.6.0-4-g7f85cfe  Build Version: 1.6.7995.38578
+     For more information, please see http://wiki.ros.org/sw_urdf_exporter -->
+<robot
+  xmlns:xacro="http://www.ros.org/wiki/xacro"
+  name="a1_r_urdf">
+
+  <link
+    name="base_link">
+    <inertial>
+      <origin
+        xyz="2.1334428797786E-05 5.52115991738887E-05 0.0171427944780142"
+        rpy="0 0 0" />
+      <mass
+        value="0.401649629361067" />
+      <inertia
+        ixx="0.000237179582900665"
+        ixy="-1.22282445343E-07"
+        ixz="1.5819014106423E-07"
+        iyy="0.000248235159238422"
+        iyz="-7.9347979894534E-07"
+        izz="0.000305121782839553" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="file://$(find onero_description)/meshes/A1/A1_r/base_link.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="1 1 1 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="file://$(find onero_description)/meshes/A1/A1_r/base_link.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <link
+    name="Link1">
+    <inertial>
+      <origin
+        xyz="-0.000528701384746153 -0.000691059523307275 0.0930148088752137"
+        rpy="0 0 0" />
+      <mass
+        value="0.445123480651538" />
+      <inertia
+        ixx="0.000620269005945169"
+        ixy="-1.78291817204337E-07"
+        ixz="-1.39375528173458E-07"
+        iyy="0.000515290876046097"
+        iyz="3.68477334539704E-05"
+        izz="0.00025747618201433" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="file://$(find onero_description)/meshes/A1/A1_r/Link1.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="0.898039215686275 0.917647058823529 0.929411764705882 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="file://$(find onero_description)/meshes/A1/A1_r/Link1.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="joint1-a1_r"
+    type="revolute">
+    <origin
+      xyz="0 0 0.0125"
+      rpy="0 0 0" />
+    <parent
+      link="base_link" />
+    <child
+      link="Link1" />
+    <axis
+      xyz="0 0 1" />
+    <limit
+      lower="-1.04"
+      upper="3.14"
+      effort="0"
+      velocity="0" />
+  </joint>
+  <link
+    name="Link2">
+    <inertial>
+      <origin
+        xyz="-4.79251882686271E-05 -0.0610748205842253 0.00491189316430291"
+        rpy="0 0 0" />
+      <mass
+        value="0.387804299075862" />
+      <inertia
+        ixx="0.000597196184278382"
+        ixy="-8.3362457290086E-07"
+        ixz="1.41888704058586E-08"
+        iyy="0.000348285614510568"
+        iyz="-2.93681671030129E-05"
+        izz="0.000403678012606386" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="file://$(find onero_description)/meshes/A1/A1_r/Link2.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="0.898039215686275 0.917647058823529 0.929411764705882 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="file://$(find onero_description)/meshes/A1/A1_r/Link2.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="joint2-a1_r"
+    type="revolute">
+    <origin
+      xyz="0 0 0.12744999999996"
+      rpy="1.5707963267948 1.5707963267949 0" />
+    <parent
+      link="Link1" />
+    <child
+      link="Link2" />
+    <axis
+      xyz="0 0 1" />
+    <limit
+      lower="-3.14"
+      upper="0.26"
+      effort="0"
+      velocity="0" />
+  </joint>
+  <link
+    name="Link3">
+    <inertial>
+      <origin
+        xyz="1.4179133967473E-05 0.00178417845474385 0.109669668671437"
+        rpy="0 0 0" />
+      <mass
+        value="0.407125793860475" />
+      <inertia
+        ixx="0.000446520666223513"
+        ixy="-1.52102568787861E-08"
+        ixz="1.60234361214556E-07"
+        iyy="0.000343044759489895"
+        iyz="-1.30123273479531E-05"
+        izz="0.00028620487178606" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="file://$(find onero_description)/meshes/A1/A1_r/Link3.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="0.898039215686275 0.917647058823529 0.929411764705882 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="file://$(find onero_description)/meshes/A1/A1_r/Link3.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="joint3-a1_r"
+    type="revolute">
+    <origin
+      xyz="0 -0.0932500000000608 0"
+      rpy="1.57079632679489 1.5707963267949 0" />
+    <parent
+      link="Link2" />
+    <child
+      link="Link3" />
+    <axis
+      xyz="0 0 1" />
+    <limit
+      lower="-2.758"
+      upper="2.758"
+      effort="0"
+      velocity="0" />
+  </joint>
+  <link
+    name="Link4">
+    <inertial>
+      <origin
+        xyz="4.77729674948846E-07 -0.062504713242633 0.00555704355217515"
+        rpy="0 0 0" />
+      <mass
+        value="0.252142897287996" />
+      <inertia
+        ixx="0.000178779070302141"
+        ixy="-6.97348529546552E-09"
+        ixz="7.78457613461828E-10"
+        iyy="0.000146134678627415"
+        iyz="-3.30147349555169E-05"
+        izz="0.000165597697715162" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="file://$(find onero_description)/meshes/A1/A1_r/Link4.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="0.898039215686275 0.917647058823529 0.929411764705882 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="file://$(find onero_description)/meshes/A1/A1_r/Link4.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="joint4-a1_r"
+    type="revolute">
+    <origin
+      xyz="0 -0.000999999998782225 0.140250000000101"
+      rpy="-1.5707963267895 0 3.14159265358956" />
+    <parent
+      link="Link3" />
+    <child
+      link="Link4" />
+    <axis
+      xyz="0 0 1" />
+    <limit
+      lower="-1.92"
+      upper="1.92"
+      effort="0"
+      velocity="0" />
+  </joint>
+  <link
+    name="Link5">
+    <inertial>
+      <origin
+        xyz="-2.15115896910597E-06 -0.000940016433329027 0.0983077058854086"
+        rpy="0 0 0" />
+      <mass
+        value="0.333954018530655" />
+      <inertia
+        ixx="0.000324220055891183"
+        ixy="-1.16857831212104E-09"
+        ixz="7.20959525409672E-08"
+        iyy="0.00029907861347288"
+        iyz="-5.79215640631706E-06"
+        izz="0.00016124141970014" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="file://$(find onero_description)/meshes/A1/A1_r/Link5.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="0.752941176470588 0.752941176470588 0.752941176470588 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="file://$(find onero_description)/meshes/A1/A1_r/Link5.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="joint5-a1_r"
+    type="revolute">
+    <origin
+      xyz="0 -0.0879999999845005 -0.000999999994519968"
+      rpy="1.57079632680026 0 0" />
+    <parent
+      link="Link4" />
+    <child
+      link="Link5" />
+    <axis
+      xyz="0 0 1" />
+    <limit
+      lower="-2.758"
+      upper="2.758"
+      effort="0"
+      velocity="0" />
+  </joint>
+  <link
+    name="Link6">
+    <inertial>
+      <origin
+        xyz="1.41062085944563E-05 0.0616500031845513 0.00517126124906847"
+        rpy="0 0 0" />
+      <mass
+        value="0.289938829887438" />
+      <inertia
+        ixx="0.000346578326495133"
+        ixy="-3.69437678207426E-07"
+        ixz="-1.71696806776512E-07"
+        iyy="0.000183154986554611"
+        iyz="3.25615224017287E-05"
+        izz="0.000268358656680404" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="file://$(find onero_description)/meshes/A1/A1_r/Link6.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="1 1 1 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="file://$(find onero_description)/meshes/A1/A1_r/Link6.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="joint6-a1_r"
+    type="revolute">
+    <origin
+      xyz="0 -0.0005 0.133"
+      rpy="1.5708 0 0" />
+    <parent
+      link="Link5" />
+    <child
+      link="Link6" />
+    <axis
+      xyz="0 0 1" />
+    <limit
+      lower="-1.57"
+      upper="1.57"
+      effort="0"
+      velocity="0" />
+  </joint>
+  <link
+    name="Link7">
+    <inertial>
+      <origin
+        xyz="5.62922715650938E-10 -0.00220209359026063 0.00293052216882439"
+        rpy="0 0 0" />
+      <mass
+        value="0.0177506427123713" />
+      <inertia
+        ixx="2.81905933094716E-06"
+        ixy="5.76328221801152E-14"
+        ixz="-2.02475947122115E-14"
+        iyy="1.8945343219885E-06"
+        iyz="2.22911768335112E-09"
+        izz="4.6099418954554E-06" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="file://$(find onero_description)/meshes/A1/A1_r/Link7.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="0.898039215686275 0.917647058823529 0.929411764705882 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="file://$(find onero_description)/meshes/A1/A1_r/Link7.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="joint7-a1_r"
+    type="revolute">
+    <origin
+      xyz="0 0.111999999999958 -0.000500000000028034"
+      rpy="1.5707963267949 0 -3.14159265358975" />
+    <parent
+      link="Link6" />
+    <child
+      link="Link7" />
+    <axis
+      xyz="0 0 1" />
+    <limit
+      lower="-2.758"
+      upper="2.758"
+      effort="0"
+      velocity="0" />
+  </joint>
+
+  <!-- ========== ros2_control配置 - 7自由度关节 ========== -->
+  <ros2_control name="GazeboSystem" type="system">
+    <hardware>
+      <plugin>gazebo_ros2_control/GazeboSystem</plugin>
+    </hardware>
+    
+    <!-- 7自由度关节配置 -->
+    <joint name="joint1-a1_r">
+      <command_interface name="position"/>
+      <state_interface name="position">
+        <param name="initial_value">0</param>
+      </state_interface>
+      <state_interface name="velocity"/>
+    </joint>
+    <joint name="joint2-a1_r">
+      <command_interface name="position"/>
+      <state_interface name="position">
+        <param name="initial_value">0</param>
+      </state_interface>
+      <state_interface name="velocity"/>
+    </joint>
+    <joint name="joint3-a1_r">
+      <command_interface name="position"/>
+      <state_interface name="position">
+        <param name="initial_value">0</param>
+      </state_interface>
+      <state_interface name="velocity"/>
+    </joint>
+    <joint name="joint4-a1_r">
+      <command_interface name="position"/>
+      <state_interface name="position">
+        <param name="initial_value">0</param>
+      </state_interface>
+      <state_interface name="velocity"/>
+    </joint>
+    <joint name="joint5-a1_r">
+      <command_interface name="position"/>
+      <state_interface name="position">
+        <param name="initial_value">0</param>
+      </state_interface>
+      <state_interface name="velocity"/>
+    </joint>
+    <joint name="joint6-a1_r">
+      <command_interface name="position"/>
+      <state_interface name="position">
+        <param name="initial_value">0</param>
+      </state_interface>
+      <state_interface name="velocity"/>
+    </joint>
+    <joint name="joint7-a1_r">
+      <command_interface name="position"/>
+      <state_interface name="position">
+        <param name="initial_value">0</param>
+      </state_interface>
+      <state_interface name="velocity"/>
+    </joint>
+  </ros2_control>
+
+  <!-- Gazebo插件配置已移至gazebo描述文件中 -->
+
+</robot>
+

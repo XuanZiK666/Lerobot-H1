@@ -1,0 +1,11 @@
+repo_id: "pick_cube"
+raw_data_dir: "/home/woan/Teleop2/data"
+output_dir: "/home/woan/Teleop2/convert_data"
+fps: 30
+resolution: [640,480]
+image_writer_processes: 4
+image_writer_threads: 16
+
+# Batch processing configuration
+batch_size: 1
+validate_batch_size: true  # Set false to allow partial batches

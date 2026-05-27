@@ -1,0 +1,103 @@
+# ============================================================
+#  遥操作配置文件
+# ============================================================
+
+# --- 从臂 (Follower) 配置 ---
+robot:
+  type: onero_teleop_follower
+  id: follower_arm
+  port: /dev/ttyACM2                # follower arm serial port, ACM1为右, ACM2为左
+  baud_rate: 961200
+  robot_model: a1_r
+  dof: 7
+  version: A1
+  onero_description_path: /home/woan/Teleop2/onero_description
+  slcan_type: canable               # "damiao" or "canable"
+  use_velocity: false
+  enable_gripper: true
+
+  mit_kp : [300.0, 300.0, 200.0, 50.0, 20.0, 20.0, 80.0]
+  mit_kd : [4.5, 4.5, 4.5, 4.5, 1.0, 1.0, 1.0]
+
+  home_joints_positions: [0, 0., 0, 0, 0., 0, 0]
+
+# --- 主臂 (Leader) 配置 ---
+teleop:
+  type: onero_teleop_leader
+  id: leader_arm
+  port: /dev/ttyACM1                # leader arm serial port
+  baud_rate: 961200
+  robot_model: damiao_right
+  dof: 7
+  version: v3.2
+  is_teleop_leader: true
+  onero_description_path: /home/woan/Teleop2/onero_description
+  slcan_type: develop
+  use_velocity: false
+  enable_gripper_joystick: true
+
+  home_joints_positions: [0, 0., 0, 0, 0., 0, 0]
+
+# --- 夹爪配置 ---
+gripper:
+  enabled: true
+  device: /dev/ttyACM2              
+  motor_type: canable               
+  slcan_type: canable
+  joint_index_for_gripper: 6        # leader 第7轴 (index=6) 映射为夹爪
+  joint_range_min: -0.5             # leader 该关节最小值 (rad) → 夹爪全开
+  joint_range_max: 0.5              # leader 该关节最大值 (rad) → 夹爪全闭
+  gripper_open_position: 0.0        # 百分比
+  gripper_close_position: 80.0      # 百分比
+  max_vel: 100.0
+
+# --- 遥操作运行参数 ---
+control:
+  fps: 100                           
+  use_leader_velocity: false        
+  speed_scale: 1.0                  # follower 跟随速度比例
+  max_joint_diff_per_step: 0.5      # 每步最大关节变化量 (rad), 安全限制
+  joint_limits_check: true
+
+
+  # leader → follower 关节映射 (leader_idx: follower_idx)
+  joint_mapping:
+    0: 0
+    1: 1
+    2: 2
+    3: 3
+    4: 4
+    5: 5
+    6: 6
+
+  # 关节方向翻转 (1.0 同向, -1.0 反向)
+  joint_direction:
+    0: 1.0
+    1: 1.0
+    2: 1.0
+    3: 1.0
+    4: 1.0
+    5: 1.0
+    6: 1.0
+
+  # 关节偏移 (rad)
+  joint_offset:
+    0: 0.0
+    1: 0.0
+    2: 0.0
+    3: 0.0
+    4: 0.0
+    5: 0.0
+    6: 0.0
+
+# --- 录制起始位姿航点（home → ready）---
+# 按下 m 时，leader + follower 依次经过这些航点后回到遥操跟随
+ready_waypoints:
+  - [-0.523, -1.568,  0.001, -0.006,  0.127,  0.161, 0.000]
+  - [-0.404, -1.451,  0.379,  1.531,  0.116, -0.150, 0.000]
+  - [-0.065, -0.102,  0.028,  1.534, -0.041, -0.315, 0.000]
+
+# --- 可视化 / 调试 ---
+display_data: false
+display_ip: 127.0.0.1
+display_port: 9876
